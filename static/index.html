@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Emotion Compass – Emotion Prediction Model</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+
+  <main class="wrap">
+    <header class="hero">
+      <span class="status" id="status"><b></b><em>Checking model…</em></span>
+      <h1>Uncover the <span class="grad">emotion</span> in every sentence</h1>
+      <p>An Emotion Prediction Model that analyzes your text and estimates which of six emotions it expresses.</p>
+    </header>
+
+    <section class="card composer" id="composer">
+      <label for="text" class="sr">Your sentence</label>
+      <textarea id="text" maxlength="2000" rows="4" placeholder="I can't believe how much this means to me…" spellcheck="true"></textarea>
+      <div class="row">
+        <div class="chips" id="chips" aria-label="Try an example"></div>
+        <span class="count"><span id="count">0</span>/2000</span>
+      </div>
+      <div id="formError" class="alert" role="alert" hidden></div>
+      <div class="row end">
+        <span class="hint">Ctrl / ⌘ + Enter</span>
+        <button id="go" class="btn" disabled><span class="lbl">Detect emotion</span><span class="spin" aria-hidden="true"></span></button>
+      </div>
+    </section>
+
+    <section class="card result" id="result" aria-live="polite" hidden>
+      <div id="skeleton" class="skeleton" hidden>
+        <div class="sk-top"><i class="sk c"></i><div><i class="sk l"></i><i class="sk s"></i></div></div>
+        <i class="sk b"></i><i class="sk b"></i><i class="sk b"></i><i class="sk b"></i>
+        <p class="sk-note">Reading between the lines…</p>
+      </div>
+
+      <div id="errorBox" class="errbox" hidden>
+        <div class="bang">!</div>
+        <h2 id="errTitle"></h2>
+        <p id="errMsg"></p>
+        <button class="btn ghost" id="retry">Try again</button>
+      </div>
+
+      <div id="output" hidden>
+        <div class="top">
+          <div class="emoji-wrap"><span class="glow"></span><span class="emoji" id="emoji"></span></div>
+          <div class="who">
+            <small>Dominant emotion</small>
+            <h2 id="emotion"></h2>
+            <blockquote id="quote"></blockquote>
+          </div>
+          <div class="ring">
+            <svg viewBox="0 0 100 100" aria-hidden="true"><circle class="t" cx="50" cy="50" r="42"/><circle class="b" id="ringBar" cx="50" cy="50" r="42"/></svg>
+            <div><strong id="conf">0</strong><span>%</span><small>confidence</small></div>
+          </div>
+        </div>
+        <ul class="bars" id="bars"></ul>
+      </div>
+    </section>
+
+    <section class="history" id="historyWrap" hidden>
+      <h3>Recent</h3>
+      <div id="history"></div>
+    </section>
+
+    <footer>Built with FastAPI &amp; Keras · six emotions: sadness, joy, love, anger, fear, surprise</footer>
+  </main>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
