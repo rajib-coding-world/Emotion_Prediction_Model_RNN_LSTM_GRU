@@ -6,6 +6,6 @@ numpy
 h5py
 pandas
 ipykernel
-seabborn
+seaborn
 datasets
 scikit-learn
